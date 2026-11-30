@@ -199,7 +199,12 @@
 }
 
 .work-wide .pi img {
-  object-position: 0 0;
+  object-fit: contain;
+  object-position: left top;
+}
+
+#five-star-home-tech .pi {
+  aspect-ratio: 4 / 3;
 }
 
 /* Three screens standing on the bottom edge, cut by the trim. */
@@ -239,7 +244,8 @@
 }
 
 .work-bleed .pi img {
-  object-position: 0 0;
+  object-fit: contain;
+  object-position: left top;
 }
 
 .work-bleed .pt {
@@ -289,11 +295,12 @@
   grid-row: 2;
   aspect-ratio: 1.6;
   margin-top: 6px;
-  background: #0d0e10;
+  background: var(--paper-2);
 }
 
 .work-dark .pi img {
-  object-position: 100% 0;
+  object-fit: contain;
+  object-position: left top;
 }
 
 /* ───────── Away from the screen ───────── */
