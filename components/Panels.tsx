@@ -3,6 +3,7 @@ import Image from "next/image";
 import { asset } from "@/lib/urls";
 import { folio } from "@/lib/folio";
 import Concertina from "./Concertina";
+import VisitorCount from "./VisitorCount";
 
 /** Every panel opens the same way: its folio, its name, and a line of facts. */
 export function PanelHead({ n, title, meta, as: Tag = "h2" }: { n: number; title: string; meta: readonly string[]; as?: "h2" | "div" }) {
@@ -59,6 +60,7 @@ export function WorkPanel({ item, n }: { item: WorkItem; n: number }) {
       width={img.width}
       height={img.height}
       loading="lazy"
+      sizes="(max-width: 700px) 100vw, 75vw"
       decoding="async"
       draggable={false}
     />
@@ -98,7 +100,7 @@ export function IndexPanel({ n }: { n: number }) {
       <ul>
         {items.map((it) => (
           <li key={it.name}>
-            <a href={it.href} target="_blank" rel="noreferrer">
+            <a href={it.href} target={it.href.startsWith("http") || it.href.endsWith(".pdf") ? "_blank" : undefined} rel="noreferrer">
               <span className="ix-name">{it.name}</span>
               <span className="ix-lead" aria-hidden />
               <span className="ix-year num">{it.year}</span>
@@ -114,11 +116,11 @@ export function IndexPanel({ n }: { n: number }) {
       <PanelHead n={n} title={index.title} meta={[index.note]} />
       <div className="ix">
         <p className="ix-count">
-          <span className="num">{index.count}</span>
+          <VisitorCount />
           <span className="ix-count-label">{index.countLabel}</span>
         </p>
         {list(index.made, "Made")}
-        {list(index.talks, "Written and said")}
+        {list(index.talks, "Connect")}
       </div>
     </Fold>
   );
