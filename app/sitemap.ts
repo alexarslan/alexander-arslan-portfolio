@@ -1,5 +1,7 @@
 import type { MetadataRoute } from "next";
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [{ url: "https://beingmohamedhafez.com/" }];
+  return [{ url: "https://alexarslan.github.io/alexander-arslan-portfolio/" }];
 }
