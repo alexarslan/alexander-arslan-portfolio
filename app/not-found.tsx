@@ -5,14 +5,14 @@ import Image from "next/image";
 
 export const metadata: Metadata = {
   title: "404 — We had this page a second ago",
-  description: "That page slipped between the folds. Find your way back to Mohamed Hafez's portfolio.",
+  description: "That page slipped between the folds. Find your way back to Alexander Arslan's portfolio.",
 };
 
 export default function NotFound() {
   return (
     <main className="missing">
       <header className="missing-mast">
-        <Link href="/" aria-label="Mohamed Hafez, home">{site.person.name}</Link>
+        <Link href="/" aria-label="Alexander Arslan, home">{site.person.name}</Link>
         <span>{site.edition}</span>
       </header>
       <article className="missing-sheet paper">
