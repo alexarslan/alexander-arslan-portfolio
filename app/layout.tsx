@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 
+// @ts-expect-error CSS side-effect imports are handled by Next.js.
 import "./globals.css";
 import { ThemeProvider } from "./provider";
 
 
 export const metadata: Metadata = {
-  title: "Mohamed's Portfolio",
-  description: "Modern & Minimal NextJS Portfolio",
+  title: "Alexander Arslan Portfolio",
+  description: "Modern & Minimal FoldingPortfolio",
 };
 
 export default function RootLayout({
