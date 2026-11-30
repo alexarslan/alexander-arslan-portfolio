@@ -2,12 +2,23 @@
 
 import { useEffect, useRef, useState } from "react";
 
+const counterEndpoint = "https://abacus.jasoncameron.dev";
+const counterPath = "beingmohamedhafez.com/visitors";
+const cookieName = "portfolio_visitor";
+
 let countPromise: Promise<number | null> | undefined;
 function loadCount() {
-  countPromise ??= fetch("/api/visitors", { cache: "no-store" })
-    .then((response) => response.ok ? response.json() : null)
-    .then((data) => typeof data?.count === "number" ? data.count : null)
-    .catch(() => null);
+  countPromise ??= (async () => {
+    const counted = document.cookie.split("; ").some((cookie) => cookie.startsWith(`${cookieName}=`));
+    const readOnly = counted || process.env.NODE_ENV !== "production";
+    const response = await fetch(`${counterEndpoint}/${readOnly ? "get" : "hit"}/${counterPath}`, { cache: "no-store" });
+    if (!response.ok) return null;
+    const data: unknown = await response.json();
+    const value = typeof data === "object" && data !== null && "value" in data ? data.value : null;
+    if (typeof value !== "number" || !Number.isSafeInteger(value) || value < 0) return null;
+    if (!readOnly) document.cookie = `${cookieName}=1; max-age=31536000; path=/; SameSite=Lax; Secure`;
+    return value;
+  })().catch(() => null);
   return countPromise;
 }
 

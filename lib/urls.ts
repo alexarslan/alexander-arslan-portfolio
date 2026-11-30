@@ -2,7 +2,7 @@ const BASE = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
 export function asset(path: string): string {
   if (!path) return "";
-  if (path.startsWith("http://") || path.startsWith("https://") || path.startsWith("data:")) {
+  if (/^(https?:|data:|mailto:|tel:)/i.test(path)) {
     return path;
   }
   const clean = path.startsWith("/") ? path : `/${path}`;
