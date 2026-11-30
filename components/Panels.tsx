@@ -94,18 +94,23 @@ export function AwayPanel({ n }: { n: number }) {
 
 export function IndexPanel({ n }: { n: number }) {
   const { index } = site;
-  const list = (items: readonly { name: string; kind: string; year: string; href: string }[], label: string) => (
+  const list = (items: readonly { name: string; kind: string; year: string; href?: string }[], label: string) => (
     <div className="ix-col">
       <p className="ix-label">{label}</p>
       <ul>
         {items.map((it) => (
           <li key={it.name}>
-            <a href={asset(it.href)} target={it.href.startsWith("http") || it.href.endsWith(".pdf") ? "_blank" : undefined} rel="noreferrer">
+            {it.href ? <a href={asset(it.href)} target={it.href.startsWith("http") || it.href.endsWith(".pdf") ? "_blank" : undefined} rel="noreferrer">
               <span className="ix-name">{it.name}</span>
               <span className="ix-lead" aria-hidden />
               <span className="ix-year num">{it.year}</span>
               <span className="ix-kind">{it.kind}</span>
-            </a>
+            </a> : <div className="ix-entry">
+              <span className="ix-name">{it.name}</span>
+              <span className="ix-lead" aria-hidden />
+              <span className="ix-year num">{it.year}</span>
+              <span className="ix-kind">{it.kind}</span>
+            </div>}
           </li>
         ))}
       </ul>
@@ -119,7 +124,7 @@ export function IndexPanel({ n }: { n: number }) {
           <VisitorCount />
           <span className="ix-count-label">{index.countLabel}</span>
         </p>
-        {list(index.made, "Made")}
+        {list(index.made, "Education & Certifications")}
         {list(index.talks, "Connect")}
       </div>
     </Fold>

@@ -469,7 +469,8 @@
   margin-bottom: 10px;
 }
 
-.ix-col a {
+.ix-col a,
+.ix-entry {
   display: grid;
   grid-template-columns: auto minmax(12px, 1fr) auto;
   column-gap: 10px;
@@ -477,6 +478,9 @@
   padding: 9px 10px;
   margin-inline: -10px;
   border-radius: 6px;
+}
+
+.ix-col a {
   text-decoration: none;
   transition: background-color 160ms ease;
 }
