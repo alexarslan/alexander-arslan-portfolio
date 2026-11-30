@@ -44,7 +44,7 @@ export const gridItems = [
     className: "text-slate-300 lg:col-span-2 md:col-span-3 md:row-span-1",
     imgClassName: "w-[80%] mx-auto rounded-md",
     titleClassName: "justify-start",
-    img: "/resume.png",
+    img: "",
     spareImg: "",
   },
 
