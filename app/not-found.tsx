@@ -24,7 +24,7 @@ export default function NotFound() {
           <nav aria-label="Find your way back">
             <Link className="missing-primary" href="/">Unfold the portfolio <span aria-hidden="true">↗</span></Link>
             <Link href="/#nodes-unlimited">See the work <span aria-hidden="true">↗</span></Link>
-            <a href={asset("/resume.pdf")}>Read the résumé <span aria-hidden="true">↗</span></a>
+            <a href={asset("/alexander-arslan-resume.pdf")}>Read the résumé <span aria-hidden="true">↗</span></a>
           </nav>
         </div>
         <div className="missing-art">

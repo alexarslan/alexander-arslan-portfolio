@@ -22,7 +22,7 @@ npm audit
 ## Content
 
 - `site.config.ts` holds copy, links, project entries, and photo metadata.
-- `public/` holds the project screenshots, photos, portrait, and `resume.pdf`.
+- `public/` holds the project screenshots, photos, portrait, and `alexander-arslan-resume.pdf`.
 - `styles/` holds the fold layout and animation styling.
 
 ## Deployment
