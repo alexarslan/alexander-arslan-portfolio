@@ -27,4 +27,4 @@ npm audit
 
 ## Deployment
 
-Pushing to `main` builds the static export and deploys it to GitHub Pages using `.github/workflows/deploy-pages.yml`. The project is served at `https://alexarslan.github.io/alexander-arslan-portfolio/`.
+Pushing to `main` builds the static export and deploys it to `https://alexarslan.github.io/alexander-arslan-portfolio/` using `.github/workflows/deploy-pages.yml`. The root user site at `https://alexarslan.github.io/` is deployed separately from the same source.

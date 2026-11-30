@@ -3,5 +3,6 @@ import type { MetadataRoute } from "next";
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [{ url: "https://alexarslan.github.io/alexander-arslan-portfolio/" }];
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://alexarslan.github.io/alexander-arslan-portfolio";
+  return [{ url: `${siteUrl}/` }];
 }
