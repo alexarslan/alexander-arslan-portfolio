@@ -1,4 +1,4 @@
-# Mohamed Hafez portfolio
+# Alexander Arslan's portfolio
 
 An interactive fold portfolio built with Next.js. Scrolling opens the cover, reveals selected projects and personal photos, and folds the sheet closed at the end.
 
