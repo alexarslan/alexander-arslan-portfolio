@@ -1,8 +1,13 @@
 /** @type {import('next').NextConfig} */
+const basePath = "/alexander-arslan-portfolio";
+
 const nextConfig = {
   output: "export",
-  basePath: "/alexander-arslan-portfolio",
-  assetPrefix: "/alexander-arslan-portfolio/",
+  basePath,
+  assetPrefix: `${basePath}/`,
+  env: {
+    NEXT_PUBLIC_BASE_PATH: basePath,
+  },
   images: {
     unoptimized: true,
   },
