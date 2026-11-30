@@ -27,4 +27,4 @@ npm audit
 
 ## Deployment
 
-The `bloomingbrands/mohamedhafez` repository is the Coolify deployment source for `beingmohamedhafez.com`. Keep its site changes in sync with this repository before deploying. The Coolify app builds the `main` branch and serves the Next.js standalone output.
+Pushing to `main` builds the static export and deploys it to GitHub Pages using `.github/workflows/deploy-pages.yml`. The project is served at `https://alexarslan.github.io/alexander-arslan-portfolio/`.
