@@ -1,4 +1,5 @@
 import site from "@/site.config";
+import { asset } from "@/lib/urls";
 
 /**
  * The outside of the sheet: what you see when it is folded shut.
@@ -29,7 +30,7 @@ export default function Cover({ copy = false }: { copy?: boolean }) {
         <ul className="cover-links">
           {cover.links.map((link) => (
             <li key={link.label}>
-              <a href={link.href} tabIndex={tab} target="_blank" rel="noreferrer">
+              <a href={asset(link.href)} tabIndex={tab} target="_blank" rel="noreferrer">
                 {link.label}
               </a>
             </li>

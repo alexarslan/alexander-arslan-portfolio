@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import site from "@/site.config";
 import Link from "next/link";
 import Image from "next/image";
+import { asset } from "@/lib/urls";
 
 export const metadata: Metadata = {
   title: "404 — We had this page a second ago",
@@ -23,7 +24,7 @@ export default function NotFound() {
           <nav aria-label="Find your way back">
             <Link className="missing-primary" href="/">Unfold the portfolio <span aria-hidden="true">↗</span></Link>
             <Link href="/#nodes-unlimited">See the work <span aria-hidden="true">↗</span></Link>
-            <a href="/resume.pdf">Read the résumé <span aria-hidden="true">↗</span></a>
+            <a href={asset("/resume.pdf")}>Read the résumé <span aria-hidden="true">↗</span></a>
           </nav>
         </div>
         <div className="missing-art">

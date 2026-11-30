@@ -100,7 +100,7 @@ export function IndexPanel({ n }: { n: number }) {
       <ul>
         {items.map((it) => (
           <li key={it.name}>
-            <a href={it.href} target={it.href.startsWith("http") || it.href.endsWith(".pdf") ? "_blank" : undefined} rel="noreferrer">
+            <a href={asset(it.href)} target={it.href.startsWith("http") || it.href.endsWith(".pdf") ? "_blank" : undefined} rel="noreferrer">
               <span className="ix-name">{it.name}</span>
               <span className="ix-lead" aria-hidden />
               <span className="ix-year num">{it.year}</span>
