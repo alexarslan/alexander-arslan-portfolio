@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { GoogleAnalytics } from "@next/third-parties/google";
 
 
 import "./globals.css";
@@ -20,6 +21,9 @@ export default function RootLayout({
       </head>
       <body>
         {children}
+        {process.env.NODE_ENV === "production" && (
+          <GoogleAnalytics gaId="G-5XLLKDPNTG" />
+        )}
         <script
           dangerouslySetInnerHTML={{
             __html: `
