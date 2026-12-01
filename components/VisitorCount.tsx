@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 const counterEndpoint = "https://abacus.jasoncameron.dev";
-const counterPath = "beingmohamedhafez.com/visitors";
+const counterPath = "alexarslan.github.io/visitors";
 const cookieName = "portfolio_visitor";
 
 let countPromise: Promise<number | null> | undefined;
