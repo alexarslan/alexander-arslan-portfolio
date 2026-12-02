@@ -94,6 +94,92 @@
   pointer-events: none;
 }
 
+/* The filled button that sits on the crease and invites a scroll. */
+.hero-scroll {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--head-h) + var(--gate-gap) + var(--spread-h) / 2);
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  width: clamp(78px, 11vmin, 104px);
+  aspect-ratio: 1;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 3px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--magenta-deep);
+  cursor: pointer;
+  box-shadow:
+    0 14px 34px -10px rgb(0 0 0 / 0.55),
+    0 0 0 0 rgb(226 0 122 / 0.5);
+  animation: hero-scroll-pulse 2.4s ease-out infinite;
+  transition: transform 160ms ease, background-color 160ms ease;
+}
+
+.hero-scroll:hover {
+  background: #ffffff;
+}
+
+.hero-scroll:active {
+  transform: translate(-50%, -50%) scale(0.93);
+}
+
+.hero-scroll-arrow {
+  width: clamp(22px, 3.6vmin, 30px);
+  height: clamp(22px, 3.6vmin, 30px);
+  animation: hero-scroll-bob 1.6s ease-in-out infinite;
+}
+
+.hero-scroll-text {
+  font-size: clamp(10px, 1.5vmin, 12px);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.hero[data-still] .hero-scroll {
+  display: none;
+}
+
+@keyframes hero-scroll-bob {
+  0%,
+  100% {
+    transform: translateY(-2px);
+  }
+  50% {
+    transform: translateY(3px);
+  }
+}
+
+@keyframes hero-scroll-pulse {
+  0% {
+    box-shadow:
+      0 14px 34px -10px rgb(0 0 0 / 0.55),
+      0 0 0 0 rgb(226 0 122 / 0.45);
+  }
+  70% {
+    box-shadow:
+      0 14px 34px -10px rgb(0 0 0 / 0.55),
+      0 0 0 18px rgb(226 0 122 / 0);
+  }
+  100% {
+    box-shadow:
+      0 14px 34px -10px rgb(0 0 0 / 0.55),
+      0 0 0 0 rgb(226 0 122 / 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-scroll,
+  .hero-scroll-arrow {
+    animation: none;
+  }
+}
+
 .gate-world {
   position: absolute;
   left: 0;
