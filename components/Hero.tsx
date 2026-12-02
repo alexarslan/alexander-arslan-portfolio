@@ -13,11 +13,13 @@ export default function Hero({ children }: { children: React.ReactNode }) {
   const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const hintRef = useRef<HTMLParagraphElement>(null);
+  const scrollRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const section = sectionRef.current!;
     const stage = stageRef.current!;
     const hint = hintRef.current!;
+    const scrollHint = scrollRef.current!;
     const parts = gateParts(section.querySelector("[data-gate]") as HTMLElement);
     const tallQuery = window.matchMedia(TALL_QUERY);
     let tall = tallQuery.matches;
@@ -49,7 +51,10 @@ export default function Hero({ children }: { children: React.ReactNode }) {
       const ajarDone = step(ajar, age > 0.45 ? 12 : 0, f.dt, 70, 0.38);
       const openDone = step(open, target, f.dt, 120, 0.92);
       drive(parts, clamp(open.x), tall, ajar.x);
-      hint.style.opacity = clamp(1 - open.x * 12).toFixed(3);
+      const hintFade = clamp(1 - open.x * 12);
+      hint.style.opacity = hintFade.toFixed(3);
+      scrollHint.style.opacity = hintFade.toFixed(3);
+      scrollHint.style.pointerEvents = open.x > 0.08 ? "none" : "";
       return !openDone || !ajarDone || age < 0.5;
     });
 
@@ -67,6 +72,15 @@ export default function Hero({ children }: { children: React.ReactNode }) {
 
   const print = () => window.print();
 
+  const scrollOn = () => {
+    const section = sectionRef.current;
+    const stage = stageRef.current;
+    if (!section || !stage) return;
+    const top = pageTop(section);
+    const travel = Math.max(1, section.offsetHeight - stage.offsetHeight);
+    window.scrollTo({ top: top + travel * 0.72, behavior: reducedMotion() ? "auto" : "smooth" });
+  };
+
   return (
     <section className="hero" ref={sectionRef} aria-label="Cover">
       <div className="hero-stage" ref={stageRef}>
@@ -83,6 +97,12 @@ export default function Hero({ children }: { children: React.ReactNode }) {
           </nav>
         </header>
         <div className="gate-world">{children}</div>
+        <button type="button" className="hero-scroll" ref={scrollRef} onClick={scrollOn} aria-label="Scroll to unfold the portfolio">
+          <svg className="hero-scroll-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 4v13M6 12l6 6 6-6" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+          <span className="hero-scroll-text">Scroll</span>
+        </button>
         <p className="hero-hint" ref={hintRef} aria-hidden>
           Scroll to unfold
         </p>
