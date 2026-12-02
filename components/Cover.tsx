@@ -24,7 +24,7 @@ export default function Cover({ copy = false }: { copy?: boolean }) {
           ))}
         </p>
         <p className="cover-status">{cover.status}</p>
-        <a className="cover-mail" href={`mailto:${person.email}`} tabIndex={tab}>
+        <a className="cover-mail" href={person.emailHref} target="_blank" rel="noreferrer" tabIndex={tab}>
           {person.email}
         </a>
         <ul className="cover-links">

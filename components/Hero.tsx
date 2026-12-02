@@ -89,8 +89,13 @@ export default function Hero({ children }: { children: React.ReactNode }) {
             <b>{site.person.name}</b>
             <span>{site.edition}</span>
           </p>
+          <a className="hero-phone" href={site.person.phoneHref}>
+            {site.person.phone}
+          </a>
           <nav className="hero-nav" aria-label="Quick links">
-            <a href={`mailto:${site.person.email}`}>Email</a>
+            <a href={site.person.emailHref} target="_blank" rel="noreferrer">
+              Email
+            </a>
             <button type="button" onClick={print}>
               Print
             </button>
