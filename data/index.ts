@@ -209,7 +209,7 @@ export const socialMedia = [
   {
     id: 1,
     img: "/git.svg",
-    link: "https://github.com/mhafez1978",
+    link: "https://github.com/alexarslan",
   },
   {
     id: 2,
